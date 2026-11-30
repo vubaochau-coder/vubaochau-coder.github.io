@@ -398,35 +398,36 @@ main {
   margin: 0;
 }
 
-/* --- Apps Grid & Cards --- */
+/* --- Apps Grid & Cards (Horizontal Single-Column Cards) --- */
 .apps-section {
   margin-bottom: 44px;
 }
 
 .apps-grid {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 16px;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
 }
 
 .app-card {
   --card-accent: var(--app-accent, var(--accent));
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
+  flex-direction: row;
+  align-items: center;
+  gap: 20px;
   min-width: 0;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-top: 3px solid var(--card-accent);
+  border-left: 3px solid var(--card-accent);
   border-radius: 16px;
   padding: 20px;
+  transition: border-color 0.18s ease, transform 0.18s ease;
 }
 
-.app-card-head {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
+.app-card:hover {
+  border-color: color-mix(in srgb, var(--card-accent) 55%, var(--border));
+  border-left-color: var(--card-accent);
+  transform: translateY(-2px);
 }
 
 .app-icon {
@@ -435,15 +436,23 @@ main {
   border-radius: 16px;
   flex-shrink: 0;
   display: block;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
 }
 
-.app-title-wrap {
+.app-body {
   min-width: 0;
   flex: 1;
 }
 
+.app-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+
 .app-name {
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   font-weight: 700;
   line-height: 1.3;
   margin: 0;
@@ -454,14 +463,13 @@ main {
   font-family: var(--font-mono);
   font-size: 0.78rem;
   color: var(--muted);
-  margin-top: 4px;
 }
 
 .app-desc {
   color: var(--muted);
-  font-size: 0.96rem;
-  line-height: 1.65;
-  margin: 16px 0 12px;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  margin: 6px 0 11px;
 }
 
 .app-tags {
@@ -474,21 +482,21 @@ main {
 }
 
 .app-tags li {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   color: var(--muted);
   background: var(--surface-2);
   border: 1px solid var(--border);
   border-radius: 6px;
-  padding: 3px 9px;
+  padding: 2px 9px;
 }
 
 .app-actions {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 16px;
-  padding-top: 14px;
-  border-top: 1px solid var(--border);
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 /* Google Play Official-Style Badge Button */
@@ -498,17 +506,24 @@ main {
   gap: 10px;
   min-height: 44px;
   padding: 7px 14px;
-  border-radius: 8px;
-  background: #000000;
+  border-radius: 9px;
+  background: #0B0F14;
   color: #FFFFFF;
-  border: 1px solid #8A8A8A;
+  border: 1px solid #525B66;
   text-decoration: none;
+  white-space: nowrap;
   transition: border-color 0.15s ease, transform 0.12s ease;
 }
 
 .play-badge:hover {
   border-color: #FFFFFF;
   text-decoration: none;
+  transform: translateY(-1px);
+}
+
+:root[data-theme="light"] .play-badge {
+  background: #0F172A;
+  border-color: #334155;
 }
 
 .play-badge-text {
@@ -535,11 +550,48 @@ main {
 .privacy-link {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  padding: 0 4px;
-  font-size: 0.9rem;
+  min-height: 28px;
+  padding: 2px 2px;
+  font-size: 0.84rem;
   font-weight: 600;
   color: var(--accent);
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .app-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .app-icon {
+    width: 64px;
+    height: 64px;
+  }
+
+  .app-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 10px 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-card,
+  .play-badge {
+    transition: none;
+  }
+
+  .app-card:hover,
+  .play-badge:hover {
+    transform: none;
+  }
 }
 
 /* --- Contact Card --- */

@@ -27,7 +27,7 @@ Trang của nhà phát triển **ChauVB** (`chauvb.dev`), chạy tĩnh hoàn to�
    - Mở `index.html` (tiếng Việt) và `en/index.html` (tiếng Anh).
    - Sao chép một khối `<article class="app-card" style="--app-accent: #5B48DA;">...</article>` trong `.apps-grid`.
    - Đổi `--app-accent` (màu nhấn riêng của app), đường dẫn `src="/images/<app>.png"`, tên app, mô tả, thẻ nổi bật, link Google Play và link chính sách.
-   - Bố cục lưới tự động chuyển 1 cột (mobile) ↔ 2 cột (desktop) khi có nhiều thẻ.
+   - Mỗi app hiển thị dạng thẻ ngang 1 cột gọn gàng trên desktop và tự động xếp dọc trên mobile.
 3. **Tạo trang chính sách quyền riêng tư:**
    - Sao chép `templates/privacy-vi.html` → `<app>/privacy/index.html`
    - Sao chép `templates/privacy-en.html` → `en/<app>/privacy/index.html`
