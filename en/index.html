@@ -27,7 +27,9 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <script>try{if(localStorage.getItem('chauvb-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+  <script>(function(){var r=document.documentElement,o=false;try{o=localStorage.getItem('chauvb-season')==='off'}catch(e){}var m=new Date().getMonth();r.setAttribute('data-season',o?'off':m>1&&m<5?'spring':m>4&&m<8?'summer':m>7&&m<11?'autumn':'winter')})()</script>
   <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/seasons.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -47,6 +49,12 @@
           <span aria-hidden="true">🌐</span>
           <span>Tiếng Việt</span>
         </a>
+        <button id="season-toggle" class="control-btn" type="button" aria-pressed="true" hidden
+                data-label-on="Turn off seasonal effects"
+                data-label-off="Turn on seasonal effects"
+                aria-label="Turn off seasonal effects">
+          <span class="season-toggle-icon" data-season-icon aria-hidden="true"></span>
+        </button>
         <button id="theme-toggle" class="control-btn" type="button" aria-pressed="false"
                 data-label-light="Switch to light theme"
                 data-label-dark="Switch to dark theme"
@@ -59,6 +67,7 @@
 
   <main id="main-content" class="container">
     <section class="hero">
+      <div class="season-cover" aria-hidden="true"><canvas></canvas></div>
       <div class="hero-top">
         <div class="hero-avatar-wrap">
           <img class="hero-avatar" src="/images/chauvb-logo.svg" alt="ChauVB developer logo" width="72" height="72">
@@ -207,5 +216,7 @@
   </footer>
 
   <script src="/assets/site.js" defer></script>
+  <script src="/assets/seasons-art.js" defer></script>
+  <script src="/assets/seasons.js" defer></script>
 </body>
 </html>

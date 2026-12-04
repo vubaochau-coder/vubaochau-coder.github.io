@@ -1,0 +1,165 @@
+/* ==========================================================================
+   ChauVB (chauvb.dev) — Pixel Seasons styles
+   Active only while <html data-season> holds a season name; with
+   data-season="off" (or no JavaScript) the page keeps its plain look.
+   Brand colors (text, cards, green accent) never change.
+   ========================================================================== */
+
+/* --- Season accent (a small touch of color, never the main accent) --- */
+:root[data-season="spring"] { --season: #F0A6C2; }
+:root[data-season="summer"] { --season: #7DD3FC; }
+:root[data-season="autumn"] { --season: #FBBF24; }
+:root[data-season="winter"] { --season: #BFDBFE; }
+:root[data-theme="light"][data-season="spring"] { --season: #DB2777; }
+:root[data-theme="light"][data-season="summer"] { --season: #0284C7; }
+:root[data-theme="light"][data-season="autumn"] { --season: #C2410C; }
+:root[data-theme="light"][data-season="winter"] { --season: #2563EB; }
+
+/* --- Elements hidden unless a season is active --- */
+.season-cover,
+.season-card-decor,
+.season-footer-scene,
+.season-particles,
+.season-accessory,
+.season-icon {
+  display: none;
+}
+
+/* --- Toggle button (shown by seasons.js, so it never appears without JS) --- */
+#season-toggle[hidden] { display: none; }
+.season-toggle-icon {
+  display: inline-flex;
+  width: 14px;
+  height: 14px;
+  align-items: center;
+  justify-content: center;
+}
+.season-toggle-icon svg { display: block; }
+:root[data-season="off"] .season-toggle-icon { filter: grayscale(1); opacity: 0.45; }
+
+/* ==========================================================================
+   Active season
+   ========================================================================== */
+:root[data-season]:not([data-season="off"]) main,
+:root[data-season]:not([data-season="off"]) .site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+:root[data-season]:not([data-season="off"]) .site-header {
+  border-bottom-color: color-mix(in srgb, var(--season) 45%, var(--border));
+}
+
+/* --- Falling pixels (behind all content) --- */
+:root[data-season]:not([data-season="off"]) .season-particles {
+  display: block;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+
+/* --- Cover landscape with the avatar overlapping its bottom edge --- */
+:root[data-season]:not([data-season="off"]) .season-cover {
+  display: block;
+  height: 132px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.season-cover canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+:root[data-season]:not([data-season="off"]) .hero-top {
+  margin-top: 14px;
+  padding-left: 20px;
+  align-items: flex-start;
+}
+:root[data-season]:not([data-season="off"]) .hero-avatar-wrap {
+  position: relative;
+  margin-top: -56px;
+}
+
+/* --- Logo accessory --- */
+:root[data-season]:not([data-season="off"]) .season-accessory {
+  display: block;
+  position: absolute;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.35));
+}
+.season-accessory svg { display: block; }
+.season-accessory--spring { top: -12px; right: -12px; transform: rotate(12deg); }
+.season-accessory--summer { top: -7px; left: 17px; transform: rotate(-6deg); }
+.season-accessory--autumn { top: -12px; right: -10px; transform: rotate(18deg); }
+.season-accessory--winter { top: -24px; left: 13px; transform: rotate(-8deg); }
+
+/* --- Section titles --- */
+:root[data-season]:not([data-season="off"]) .section-title {
+  color: var(--season);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+:root[data-season]:not([data-season="off"]) .season-icon { display: inline-block; }
+.season-icon svg { display: block; }
+
+/* --- Card decorations (snow, leaves, petals, shells on the top edge) --- */
+:root[data-season]:not([data-season="off"]) .app-card,
+:root[data-season]:not([data-season="off"]) .contact-card {
+  position: relative;
+}
+:root[data-season]:not([data-season="off"]) .apps-grid { row-gap: 22px; }
+:root[data-season]:not([data-season="off"]) .season-card-decor {
+  display: block;
+  position: absolute;
+  left: 0;
+  top: -12px;
+  width: 100%;
+  height: 36px;
+  z-index: 2;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+:root[data-season]:not([data-season="off"]) .app-card:hover {
+  border-top-color: var(--season);
+  border-right-color: var(--season);
+  border-bottom-color: var(--season);
+}
+
+/* --- Footer ground strip --- */
+:root[data-season]:not([data-season="off"]) .site-footer { border-top-color: transparent; }
+:root[data-season]:not([data-season="off"]) main { padding-bottom: 88px; }
+:root[data-season]:not([data-season="off"]) .season-footer-scene {
+  display: block;
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  width: 100%;
+  height: 78px;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+
+@media (max-width: 560px) {
+  :root[data-season]:not([data-season="off"]) .season-cover { height: 96px; border-radius: 12px; }
+  :root[data-season]:not([data-season="off"]) .hero-top { padding-left: 14px; gap: 14px; }
+  :root[data-season]:not([data-season="off"]) .hero-avatar-wrap { margin-top: -48px; }
+}
+
+@media print {
+  .season-cover,
+  .season-card-decor,
+  .season-footer-scene,
+  .season-particles,
+  .season-accessory,
+  .season-icon {
+    display: none !important;
+  }
+}

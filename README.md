@@ -18,6 +18,7 @@ Trang của nhà phát triển **ChauVB** (`chauvb.dev`), chạy tĩnh hoàn to�
 | `app-ads.txt` | Khai báo người bán quảng cáo AdMob (**giữ nguyên ở gốc tên miền, không sửa**) |
 | `.nojekyll` | Tắt xử lý Jekyll của GitHub Pages (**giữ nguyên**) |
 | `assets/site.css`, `assets/site.js` | CSS & JS dùng chung cho toàn site (mặc định giao diện Tối, có nút chuyển Sáng) |
+| `assets/seasons.css`, `assets/seasons.js`, `assets/seasons-art.js` | Hiệu ứng pixel theo mùa cho trang chủ (xem mục bên dưới) |
 | `assets/fonts/` | Font `Inter` & `JetBrains Mono` tự lưu (đủ dấu tiếng Việt, không gọi CDN bên thứ ba) |
 | `images/` | Logo `chauvb-logo.svg`, ảnh Open Graph `og-image.png`, và icon các app |
 | `templates/` | Mẫu `privacy-vi.html` & `privacy-en.html` cho các app mới |
@@ -50,3 +51,14 @@ Trang của nhà phát triển **ChauVB** (`chauvb.dev`), chạy tĩnh hoàn to�
 
 - **Font:** `Inter` (nội dung & tiêu đề), `JetBrains Mono` (nhãn kỹ thuật, `chauvb.dev`, `<code>`).
 - **Tài nguyên:** Tự lưu 100%, không Google Fonts/CDN, không analytics/cookie bên thứ ba.
+
+## Hiệu ứng theo mùa (Pixel Seasons)
+
+Trang chủ (`/` và `/en/`) tự đổi trang trí pixel art theo tháng: Xuân (tháng 3–5), Hạ (6–8), Thu (9–11), Đông (12–2).
+
+- **Gồm:** dải cảnh pixel ở đầu trang, phụ kiện trên logo, icon cạnh tiêu đề mục, trang trí trên mép thẻ (tuyết đọng, lá, cánh hoa, sao biển), dải mặt đất ở footer và hạt pixel rơi nhẹ.
+- **Vẽ bằng code** (`assets/seasons-art.js`), không dùng file ảnh, không gọi mạng. Màu thương hiệu giữ nguyên, mỗi mùa chỉ thêm một màu nhấn nhỏ (`--season`).
+- **Nút trên header:** bật/tắt hiệu ứng (Tự động ↔ Tắt), lưu ở `localStorage` khoá `chauvb-season`.
+- **Xem thử một mùa:** thêm `?season=spring|summer|autumn|winter` vào URL (không lưu lại).
+- Tự tắt hạt rơi khi bật giảm chuyển động (`prefers-reduced-motion`) và tạm dừng khi ẩn tab. Không có JavaScript thì trang giữ giao diện gốc.
+- **Không áp dụng** cho các trang chính sách quyền riêng tư và trang 404.
