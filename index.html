@@ -26,7 +26,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
 
-  <script>try{if(localStorage.getItem('chauvb-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+  <script>try{var d=document.documentElement,t=localStorage.getItem('chauvb-theme'),s=localStorage.getItem('chauvb-season'),m=new Date().getMonth(),a=m>=2&&m<=4?'spring':m>=5&&m<=7?'summer':m>=8&&m<=10?'autumn':'winter';if(t==='light')d.setAttribute('data-theme','light');d.setAttribute('data-season',s==='spring'||s==='summer'||s==='autumn'||s==='winter'||s==='off'?s:a)}catch(e){}</script>
   <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
@@ -47,6 +47,18 @@
           <span aria-hidden="true">🌐</span>
           <span>English</span>
         </a>
+        <div class="season-picker">
+          <button id="season-toggle" class="control-btn season-btn" type="button"
+                  aria-haspopup="true" aria-expanded="false" aria-controls="season-menu"
+                  aria-label="Giao diện theo mùa">
+            <span class="season-btn-icon" data-season-icon aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none"><path d="M10 2V18M3.1 6L16.9 14M16.9 6L3.1 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </span>
+            <span class="season-btn-label" data-season-label>Mùa</span>
+            <span class="season-btn-caret" aria-hidden="true">▾</span>
+          </button>
+          <div id="season-menu" class="season-menu" role="menu" aria-label="Chọn mùa hiển thị" hidden></div>
+        </div>
         <button id="theme-toggle" class="control-btn" type="button" aria-pressed="false"
                 data-label-light="Chuyển sang giao diện sáng"
                 data-label-dark="Chuyển sang giao diện tối"

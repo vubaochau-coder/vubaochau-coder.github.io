@@ -47,4 +47,5 @@ Trang của nhà phát triển **ChauVB** (`chauvb.dev`), chạy tĩnh hoàn to�
 | `--px-on` | `#2E8F5B` | `#2D7A52` | Ô pixel 404 dịu mắt |
 
 - **Font:** `Inter` (nội dung & tiêu đề), `JetBrains Mono` (nhãn kỹ thuật, `chauvb.dev`, `<code>`).
+- **Nền 4 mùa tự động (`data-season`):** Tự động nhận diện theo tháng Dương lịch (`spring`: Tháng 3–5, `summer`: Tháng 6–8, `autumn`: Tháng 9–11, `winter`: Tháng 12–2) với cảnh nền tối giản mờ nhẹ & hạt rơi thưa nằm phía sau thẻ nội dung, kèm nút chọn xem thử trên Header (`localStorage: chauvb-season`, chọn `off` để tắt nền mùa). Toàn bộ màu chữ, nền thẻ, viền và màu nhấn thương hiệu giữ nguyên 100% theo bảng màu gốc; các trang chính sách quyền riêng tư (`body.policy-page`) hoàn toàn giữ nguyên tĩnh & nguyên bản.
 - **Tài nguyên:** Tự lưu 100%, không Google Fonts/CDN, không analytics/cookie bên thứ ba.
