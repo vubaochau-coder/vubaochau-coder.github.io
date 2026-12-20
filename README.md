@@ -14,6 +14,8 @@ Trang của nhà phát triển **ChauVB** (`chauvb.dev`), chạy tĩnh hoàn to�
 | `en/akari/privacy/index.html` | Chính sách quyền riêng tư Pixel Akari — tiếng Anh (`/en/akari/privacy/`) |
 | `tents/privacy/index.html` | Chính sách quyền riêng tư Pixel Tents — tiếng Việt (`/tents/privacy/`, URL khai báo trên Play Console & AdMob) |
 | `en/tents/privacy/index.html` | Chính sách quyền riêng tư Pixel Tents — tiếng Anh (`/en/tents/privacy/`) |
+| `busloop/privacy/index.html` | Chính sách quyền riêng tư Pixel Bus Loop — tiếng Việt (`/busloop/privacy/`, URL khai báo trên AdMob & Play Console) |
+| `en/busloop/privacy/index.html` | Chính sách quyền riêng tư Pixel Bus Loop — tiếng Anh (`/en/busloop/privacy/`). Tạm dùng logo ChauVB làm icon tới khi có `images/pixel-bus-loop.png` |
 | `404.html` | Trang 404 tuỳ chỉnh (song ngữ, có lưới pixel 404) |
 | `app-ads.txt` | Khai báo người bán quảng cáo AdMob (**giữ nguyên ở gốc tên miền, không sửa**) |
 | `.nojekyll` | Tắt xử lý Jekyll của GitHub Pages (**giữ nguyên**) |
